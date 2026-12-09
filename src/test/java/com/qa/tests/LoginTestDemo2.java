@@ -25,6 +25,6 @@ public class LoginTestDemo2 extends BaseTest {
         // Intentionally failing assertion for screenshot testing
         Assert.assertEquals(
                 driver.getCurrentUrl(),
-                "https://www.saucedemo.com/inventory.html");
+                "https://www.saucedemo.com/");
     }
 }
