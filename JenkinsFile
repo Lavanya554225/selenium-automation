@@ -1,35 +1,59 @@
 pipeline {
+
     agent any
 
     stages {
 
         stage('Checkout') {
+
             steps {
+
                 echo 'Checking out Selenium project from GitHub'
+
                 checkout scm
+
             }
+
         }
 
         stage('Verify Environment') {
+
             steps {
+
                 bat 'java --version'
+
                 bat '"C:\\Tools\\apache-maven-3.10.2\\bin\\mvn.cmd" --version'
+
             }
+
         }
 
         stage('Execute Selenium Tests') {
+
             steps {
+
                 bat '"C:\\Tools\\apache-maven-3.10.2\\bin\\mvn.cmd" clean test'
+
             }
+
         }
+
     }
 
     post {
+
         always {
+
             junit testResults: 'target/surefire-reports/*.xml',
                   allowEmptyResults: true
 
+            archiveArtifacts artifacts: 'screenshots/*/.png',
+                             allowEmptyArchive: true
+
             echo 'Pipeline execution completed'
+
         }
+
     }
+
 }
