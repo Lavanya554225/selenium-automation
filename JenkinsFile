@@ -13,13 +13,13 @@ pipeline {
         stage('Verify Environment') {
             steps {
                 bat 'java --version'
-                bat 'mvn --version'
+                bat '"C:\\Tools\\apache-maven-3.10.2\\bin\\mvn.cmd" --version'
             }
         }
 
         stage('Execute Selenium Tests') {
             steps {
-                bat 'mvn clean test'
+                bat '"C:\\Tools\\apache-maven-3.10.2\\bin\\mvn.cmd" clean test'
             }
         }
     }
